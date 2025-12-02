@@ -1,168 +1,373 @@
-# HealthMate - UI/UX Wireframes
+# HealthMate App Wireframes & UI Flow
 
-This document contains the wireframe designs for all three screens of the HealthMate application.
+## Table of Contents
 
-## 1. Dashboard Screen
-
-The main screen that users see when they open the app, showing today's health summary.
-
-![Dashboard Screen Wireframe](C:/Users/thiwa/.gemini/antigravity/brain/9f210dc1-482b-48e7-91c3-06687f2b1fdf/dashboard_wireframe_1764515543761.png)
-
-**Screen Elements:**
-
-- **Header**: Curved teal header with heart icon, "HealthMate" title, current date, and "Today's Health Summary" subtitle
-- **Stat Cards**: Three cards displaying:
-  - Steps (green) with walking icon
-  - Calories (orange) with flame icon
-  - Water (blue) with water drop icon, full width
-- **Quick Actions**: Two buttons for "Add Health Record" and "View All Records"
-- **Info Card**: Helpful message encouraging healthy habits
-
-**User Flow:**
-
-1. User launches app → Dashboard displays
-2. User can view today's totals at a glance
-3. User can tap quick action buttons to navigate
-4. Pull down to refresh data
+1. [App Navigation Flow](#app-navigation-flow)
+2. [Screen Wireframes](#screen-wireframes)
+3. [User Flows](#user-flows)
+4. [UI Components](#ui-components)
 
 ---
 
-## 2. Add/Edit Record Screen
+## App Navigation Flow
 
-Form screen for creating new health records or editing existing ones.
+### Main Navigation Structure
 
-![Add Record Screen Wireframe](C:/Users/thiwa/.gemini/antigravity/brain/9f210dc1-482b-48e7-91c3-06687f2b1fdf/add_record_wireframe_1764515566404.png)
+```mermaid
+graph TD
+    Start[App Launch] --> Splash[Splash Screen]
+    Splash --> Dashboard[Dashboard Screen]
 
-**Screen Elements:**
+    Dashboard --> AddRecord[Add Record Screen]
+    Dashboard --> ViewList[Record List Screen]
 
-- **App Bar**: Back button and "Add Health Record" title (or "Edit Record")
-- **Date Selector**: Card with calendar icon, date label, and current selection
-- **Input Cards**: Three color-coded cards with:
-  - Icon matching the metric
-  - Label (Steps Walked, Calories Burned, Water Intake)
-  - Input field with placeholder
-  - Validation messages (shown when invalid)
-- **Save Button**: Large teal button at bottom
+    ViewList --> EditRecord[Edit Record Screen]
+    ViewList --> Filter[Date Filter]
 
-**User Flow:**
+    EditRecord --> ViewList
+    AddRecord --> Dashboard
 
-1. User taps "Add Health Record" from dashboard
-2. User selects date (defaults to today)
-3. User enters steps, calories, and water values
-4. App validates inputs in real-time
-5. User taps "Save Record" → Returns to dashboard
-
-**Validation:**
-
-- Empty fields show "Please enter [field]" error
-- Out-of-range values show specific error messages
-- Invalid inputs prevent saving
+    style Splash fill:#00897B,color:#fff
+    style Dashboard fill:#00897B,color:#fff
+    style AddRecord fill:#4DB6AC,color:#fff
+    style ViewList fill:#4DB6AC,color:#fff
+    style EditRecord fill:#80CBC4
+```
 
 ---
 
-## 3. Record List Screen
+## Screen Wireframes
 
-Screen displaying all health records with search and filter capabilities.
+### 1. Splash Screen
 
-![Record List Screen Wireframe](C:/Users/thiwa/.gemini/antigravity/brain/9f210dc1-482b-48e7-91c3-06687f2b1fdf/record_list_wireframe_1764515590791.png)
+```
+┌─────────────────────────────────┐
+│                                 │
+│         [Logo Animation]        │
+│              ❤️                  │
+│                                 │
+│         HealthMate              │
+│   Your Personal Health Tracker  │
+│                                 │
+│         [Loading...]            │
+│                                 │
+└─────────────────────────────────┘
+```
 
-**Screen Elements:**
+**Features**:
 
-- **App Bar**: Title "Health Records", filter icon, clear filter button
-- **Filter Indicator**: Teal banner showing active filter (e.g., "Showing: Nov 30, 2024")
-- **Record Cards**: List of cards, each containing:
-  - Calendar icon and date
-  - "Today" badge for current date records
-  - Three columns with metrics (steps, calories, water)
-  - Color-coded icons and values
-- **Floating Action Button**: Teal FAB with plus icon for quick add
-- **Swipe Gesture**: Visual indicator for swipe-to-delete
-
-**User Flow:**
-
-1. User taps "View All Records" from dashboard
-2. User sees chronological list (newest first)
-3. User can:
-   - Tap filter icon → Select date → View filtered records
-   - Tap a record → Navigate to edit screen
-   - Swipe record left → Delete with confirmation
-   - Tap FAB → Add new record
-   - Pull down → Refresh list
-
-**Interactions:**
-
-- **Tap**: Open edit screen
-- **Swipe Left**: Reveal delete button
-- **Filter**: Show only records for selected date
-- **Clear Filter**: Return to showing all records
+- Animated heart logo with elastic bounce
+- Gradient background (Teal → Dark Teal)
+- Auto-transition after 3 seconds
 
 ---
 
-## Design Principles
+### 2. Dashboard Screen
 
-### Color Coding
+```
+┌─────────────────────────────────┐
+│ HealthMate           [❤️]      │ ← Curved Header
+│ Monday, Nov 30                  │
+│ Today's Health Summary          │
+│                                 │
+│ ┌────────┐ ┌────────┐           │
+│ │ 👣 5k  │ │ 🔥 250 │           │
+│ │ Steps  │ │  Kcal  │           │
+│ └────────┘ └────────┘           │
+│                                 │
+│ ┌─────────────────────┐         │
+│ │ 💧 1500 ml          │         │
+│ │ Water Intake        │         │
+│ └─────────────────────┘         │
+│                                 │
+│ Quick Actions:                  │
+│                                 │
+│ [➕ Add Health Record]          │
+│                                 │
+│ [📅 View All Records ]          │
+│                                 │
+│ ┌─────────────────────┐         │
+│ │ ℹ️ Drink more water!│         │
+│ └─────────────────────┘         │
+└─────────────────────────────────┘
+```
 
-- **Green (#4CAF50)**: Steps - represents movement and activity
-- **Orange (#FF5722)**: Calories - represents energy and fire
-- **Blue (#2196F3)**: Water - naturally represents hydration
-- **Teal (#00897B)**: Primary - health and medical theme
+**Key Elements**:
 
-### Consistency
-
-- All screens use the same color scheme
-- Icons are consistent (steps = walking, calories = flame, water = drop)
-- Card design is uniform across all screens
-- Material Design elevation and shadows applied throughout
-
-### User Experience
-
-- **Minimal Taps**: Quick actions on dashboard reduce navigation
-- **Visual Feedback**: Loading states, success/error messages
-- **Intuitive Gestures**: Swipe to delete, pull to refresh
-- **Clear Hierarchy**: Important actions are prominent (Save button, FAB)
-- **Helpful Empty States**: Guide users when no data exists
-
-### Accessibility
-
-- Clear labels on all inputs
-- Sufficient color contrast
-- Icon + text combination (not relying on color alone)
-- Touch targets meet minimum size requirements (48x48 dp)
-
----
-
-## Material Design Components Used
-
-- **Cards**: Elevated cards with rounded corners (12dp radius)
-- **Buttons**: Elevated buttons with proper padding and touch targets
-- **Text Fields**: Outlined text fields with floating labels
-- **App Bar**: Standard Material app bar with actions
-- **FAB**: Floating action button in primary color
-- **Icons**: Material Icons font
-- **Dialogs**: Confirmation dialogs for destructive actions
-- **Snackbars**: Feedback messages for user actions
+- **Header**: App branding and current date
+- **Stat Cards**: Color-coded metrics (Green Steps, Orange Calories, Blue Water)
+- **Quick Actions**: Prominent buttons for common tasks
+- **Info Card**: Daily health tip
 
 ---
 
-## Responsive Considerations
+### 3. Add/Edit Record Screen
 
-- All layouts use flexible containers
-- Cards adapt to screen width
-- Text scales appropriately
-- Maintains proper spacing on different screen sizes
-- Works on phones and tablets
-- Portrait and landscape orientations supported
+```
+┌─────────────────────────────────┐
+│ ← Add Health Record             │ ← AppBar
+├─────────────────────────────────┤
+│                                 │
+│  Date:                          │
+│  ┌───────────────────────────┐  │
+│  │ 📅 Nov 30, 2024        ▼  │  │
+│  └───────────────────────────┘  │
+│                                 │
+│  ┌───────────────────────────┐  │
+│  │ 👣 Steps Walked           │  │
+│  │ [ e.g., 5000            ] │  │
+│  └───────────────────────────┘  │
+│                                 │
+│  ┌───────────────────────────┐  │
+│  │ 🔥 Calories Burned        │  │
+│  │ [ e.g., 250             ] │  │
+│  └───────────────────────────┘  │
+│                                 │
+│  ┌───────────────────────────┐  │
+│  │ 💧 Water Intake (ml)      │  │
+│  │ [ e.g., 1500            ] │  │
+│  └───────────────────────────┘  │
+│                                 │
+│  [       SAVE RECORD       ]    │
+│                                 │
+└─────────────────────────────────┘
+```
+
+**Features**:
+
+- Date picker (past dates only)
+- Numeric input fields with validation
+- Color-coded icons for each metric
+- Large action button
 
 ---
 
-## Notes for Implementation
+### 4. Record List Screen
 
-These wireframes were translated into Flutter code using:
+```
+┌─────────────────────────────────┐
+│ Health Records       [🔍] [❌]  │ ← AppBar
+├─────────────────────────────────┤
+│ Showing: Nov 30, 2024           │ ← Filter Banner
+│                                 │
+│ ┌─────────────────────┐         │
+│ │ 📅 Nov 30    [Today]│         │
+│ │ 👣 5000  🔥 250     │         │
+│ │ 💧 1500 ml          │         │
+│ └─────────────────────┘         │
+│                                 │
+│ ┌─────────────────────┐         │
+│ │ 📅 Nov 29           │         │
+│ │ 👣 8000  🔥 400     │         │
+│ │ 💧 2000 ml          │         │
+│ └─────────────────────┘         │
+│                                 │
+│  Swipe left to delete →         │
+│                                 │
+│                          [➕]   │ ← FAB
+└─────────────────────────────────┘
+```
 
-- `Card` widgets for all card elements
-- `Column` and `Row` for layout
-- `TextFormField` with validators for inputs
-- `FloatingActionButton` for FAB
-- `Dismissible` widget for swipe-to-delete
-- `RefreshIndicator` for pull-to-refresh
-- Custom `StatCard` widget for reusability
+**Features**:
+
+- Chronological list (newest first)
+- Filter by date functionality
+- "Today" badge indicator
+- Swipe-to-delete gesture
+- Floating Action Button (FAB)
+
+---
+
+## User Flows
+
+### Flow 1: Add Daily Record
+
+```mermaid
+graph LR
+    A[Dashboard] --> B[Tap Add Record]
+    B --> C[Select Date]
+    C --> D[Enter Metrics]
+    D --> E[Tap Save]
+    E --> F[Dashboard Updates]
+
+    style A fill:#00897B,color:#fff
+    style E fill:#00897B,color:#fff
+```
+
+**Steps**:
+
+1. User taps "Add Health Record" on dashboard
+2. Form opens with today's date selected
+3. User enters steps, calories, and water
+4. Validation checks inputs
+5. Record saved to database
+6. Dashboard refreshes with new totals
+
+---
+
+### Flow 2: View & Filter History
+
+```mermaid
+graph LR
+    A[Dashboard] --> B[Tap View All]
+    B --> C[List Screen]
+    C --> D[Tap Filter Icon]
+    D --> E[Select Date]
+    E --> F[Filtered View]
+
+    style A fill:#00897B,color:#fff
+    style C fill:#4DB6AC,color:#fff
+```
+
+**Steps**:
+
+1. Navigate to Record List
+2. View all historical records
+3. Tap filter icon in app bar
+4. Select specific date from calendar
+5. List updates to show only that date's records
+
+---
+
+### Flow 3: Edit Existing Record
+
+```mermaid
+graph LR
+    A[List Screen] --> B[Tap Record Card]
+    B --> C[Edit Form]
+    C --> D[Modify Values]
+    D --> E[Save Changes]
+    E --> F[List Updated]
+
+    style A fill:#4DB6AC,color:#fff
+    style E fill:#00897B,color:#fff
+```
+
+**Steps**:
+
+1. User taps a record card in the list
+2. Form opens pre-filled with existing data
+3. User modifies values
+4. Saves changes
+5. Returned to list with updated data
+
+---
+
+## UI Components
+
+### Component Library
+
+#### 1. Stat Card
+
+```
+┌──────────────┐
+│     👣       │
+│    5000      │
+│    Steps     │
+└──────────────┘
+```
+
+- **Usage**: Dashboard summary
+- **Variations**: Green (Steps), Orange (Calories), Blue (Water)
+- **Style**: Elevated card with icon and bold value
+
+#### 2. Record Card
+
+```
+┌──────────────────────┐
+│ 📅 Date      [Badge] │
+│ 👣 Value  🔥 Value   │
+│ 💧 Value             │
+└──────────────────────┘
+```
+
+- **Usage**: History list
+- **Style**: 3-column layout for metrics
+- **Interaction**: Tap to edit, Swipe to delete
+
+#### 3. Input Field
+
+```
+┌──────────────────────┐
+│ Icon  Label          │
+│ [ Input Area       ] │
+└──────────────────────┘
+```
+
+- **Usage**: Add/Edit forms
+- **Style**: Outlined border, color-coded icon prefix
+- **Validation**: Error text appears below
+
+---
+
+## Responsive Design
+
+### Breakpoints
+
+| Device  | Width     | Layout Adjustments              |
+| ------- | --------- | ------------------------------- |
+| Mobile  | <600px    | Single column, stacked cards    |
+| Tablet  | 600-900px | Grid layout for dashboard stats |
+| Desktop | >900px    | Side-by-side list and details   |
+
+### Adaptive Layouts
+
+- **Dashboard**: Stat cards expand to fill available width
+- **Forms**: Input fields maintain readable max-width
+- **List**: Cards scale horizontally
+
+---
+
+## Color Scheme
+
+### Primary Colors
+
+- **Teal**: `#00897B` (Primary Brand)
+- **Teal Light**: `#4DB6AC` (Accents)
+- **Background**: `#F5F5F5` (Light Grey)
+
+### Metric Colors
+
+- **Steps (Green)**: `#4CAF50`
+- **Calories (Orange)**: `#FF5722`
+- **Water (Blue)**: `#2196F3`
+
+---
+
+## Typography
+
+### Font Family
+
+- **Primary**: Roboto (Material Default)
+
+### Sizes
+
+- **Headline**: 24px (Dashboard Header)
+- **Title**: 20px (Screen Titles)
+- **Body**: 16px (Input Text, List Items)
+- **Caption**: 12px (Labels, Dates)
+
+---
+
+## Animations
+
+### 1. Splash Screen
+
+- **Logo**: Elastic scale animation (0.5 → 1.0)
+- **Text**: Fade-in transition
+- **Duration**: 1.5s animation + 1.5s delay
+
+### 2. Page Transitions
+
+- **Standard**: Material page slide transition
+- **Dialogs**: Fade and scale
+
+### 3. List Interactions
+
+- **Swipe**: Red background reveal with delete icon
+- **Refresh**: Pull-down circular indicator
+
+---
+
+**Last Updated**: December 1, 2024
+**Project**: HealthMate - Personal Health Tracker
